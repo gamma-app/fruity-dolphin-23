@@ -1,0 +1,34 @@
+type Card {
+  id: ID!
+  docId: String
+  title: String
+  content: JSON
+  text: String
+  depth: Int
+  position: Int
+  parentId: ID
+  hash: String
+  archived: Boolean
+  createdTime: DateTime!
+  updatedTime: DateTime!
+}
+
+input UpdateCardInput {
+  id: ID!
+  docId: ID!
+  title: String
+  content: JSON
+  text: String
+  position: Int
+  depth: Int
+  parentId: ID
+  archived: Boolean
+}
+
+type Query {
+  cards(docId: ID!): [Card!]!
+}
+
+type Mutation {
+  updateCard(input: UpdateCardInput!): Card!
+}

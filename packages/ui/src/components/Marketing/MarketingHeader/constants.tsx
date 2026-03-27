@@ -1,0 +1,1 @@
+export const MARKETING_HEADER_HEIGHT = 14

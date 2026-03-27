@@ -1,0 +1,7 @@
+node_modules
+dist
+.npmrc
+docs-build
+storybook-static
+
+*storybook.log

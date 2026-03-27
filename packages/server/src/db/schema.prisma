@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  avatarUrl String?
+  role      String
+  createdAt DateTime @default(now())
+
+  createdDocs Doc[] @relation("CreatedBy")
+  updatedDocs Doc[] @relation("UpdatedBy")
+}
+
+model Doc {
+  id             String   @id @default(cuid())
+  title          String   @default("Untitled")
+  content        String?
+  ydoc           Bytes?
+  titleCardId    String?
+  titleCardHash  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  createdById String
+  createdBy   User @relation("CreatedBy", fields: [createdById], references: [id])
+
+  updatedById String
+  updatedBy   User @relation("UpdatedBy", fields: [updatedById], references: [id])
+}

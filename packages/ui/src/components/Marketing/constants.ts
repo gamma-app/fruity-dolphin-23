@@ -1,0 +1,1 @@
+export const MARKETING_CONTAINER_WIDTH = '1300px'

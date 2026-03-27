@@ -1,0 +1,16 @@
+# Database
+export DATABASE_URL=postgresql://postgres:postgres@localhost:5434/interview
+
+# Redis
+export REDIS_URL=redis://localhost:6391
+
+# Ports
+export CLIENT_PORT=4000
+export SERVER_PORT=4001
+export HOCUSPOCUS_PORT=4002
+
+# Server URL (used by hocuspocus and client)
+export API_HOST=http://localhost:4001
+export NEXT_PUBLIC_API_HOST=http://localhost:4001
+export NEXT_PUBLIC_GRAPHQL_URL=http://localhost:4001/graphql
+export NEXT_PUBLIC_HOCUSPOCUS_URL=ws://localhost:4002

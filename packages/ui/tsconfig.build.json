@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*"],
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/*-design*.tsx",
+    "src/designs/**",
+    "src/**/*.stories.tsx",
+    "src/**/*.spec.tsx"
+  ]
+}

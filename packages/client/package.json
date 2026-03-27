@@ -1,0 +1,48 @@
+{
+  "name": "@interview/client",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:deps": "yarn workspace @interview/ui build",
+    "dev": "next dev -p 4000",
+    "start": "next dev -p 4000",
+    "build": "next build",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14",
+    "react": "^18",
+    "react-dom": "^18",
+    "@chakra-ui/react": "^2",
+    "@chakra-ui/icons": "^2",
+    "@emotion/react": "^11",
+    "@emotion/styled": "^11",
+    "framer-motion": "^10",
+    "@apollo/client": "^3",
+    "graphql": "^16",
+    "@tiptap/core": "^3",
+    "@tiptap/pm": "^3",
+    "@tiptap/extensions": "^3",
+    "@tiptap/react": "^3",
+    "@tiptap/starter-kit": "^3",
+    "@tiptap/extension-link": "^3",
+    "@tiptap/extension-collaboration": "^3",
+    "@tiptap/extension-placeholder": "^3",
+    "@tiptap/y-tiptap": "^3",
+    "@hocuspocus/provider": "^2.15",
+    "@floating-ui/dom": "^1",
+    "y-protocols": "^1",
+    "yjs": "^13.6",
+    "js-cookie": "^3",
+    "react-icons": "^4",
+    "prosemirror-dev-toolkit": "^1",
+    "@interview/ui": "*"
+  },
+  "devDependencies": {
+    "@types/js-cookie": "^3",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  }
+}

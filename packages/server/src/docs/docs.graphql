@@ -1,0 +1,33 @@
+type Doc {
+  id: ID!
+  title: String!
+  content: String
+  titleCardId: String
+  titleCardHash: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  createdBy: User!
+  updatedBy: User!
+}
+
+input CreateDocInput {
+  title: String
+  createdById: String!
+}
+
+input UpdateDocInput {
+  title: String
+  content: String
+  updatedById: String
+}
+
+type Query {
+  docs: [Doc!]!
+  doc(id: ID!): Doc
+}
+
+type Mutation {
+  createDoc(input: CreateDocInput!): Doc!
+  updateDoc(id: ID!, input: UpdateDocInput!): Doc!
+  deleteDoc(id: ID!): Doc!
+}

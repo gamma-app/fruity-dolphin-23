@@ -1,0 +1,25 @@
+{
+  "name": "pair-programming-interview",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace @interview/server start:dev\" \"yarn workspace @interview/hocuspocus dev\" \"yarn workspace @interview/client start\"",
+    "db:migrate": "yarn workspace @interview/server prisma:migrate",
+    "db:seed": "yarn workspace @interview/server seed",
+    "db:reset": "yarn workspace @interview/server prisma:reset",
+    "db:studio": "yarn workspace @interview/server prisma:studio",
+    "typecheck": "yarn workspaces foreach -A run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "resolutions": {
+    "prosemirror-state": "1.4.4",
+    "prosemirror-model": "1.24.1",
+    "prosemirror-view": "1.38.1",
+    "prosemirror-transform": "1.10.4"
+  }
+}
