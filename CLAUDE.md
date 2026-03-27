@@ -1,10 +1,12 @@
 # Pair Programming Interview Project
 
-## What This Is
+This repo has two modes:
 
-We're building a pair programming interview exercise for evaluating engineers who use AI tooling. The repo will be a mini-Gamma (our product) — a collaborative document editor with a dashboard, TipTap editor, and NestJS backend. Candidates extend it under time pressure.
+## Building Mode (main branch)
 
-## Agent System
+We're building a pair programming interview exercise for evaluating engineers who use AI tooling. The repo is a mini-Gamma — a collaborative document editor with a dashboard, TipTap editor, and NestJS backend. Candidates extend it under time pressure.
+
+### Foreman/Builder System
 
 This project uses a foreman/builder/interviewee agent model. See `docs/agent-system.md` for full details.
 
@@ -28,25 +30,7 @@ If context was cleared or this is a new conversation:
 - Launch interviewee agents for dry runs in worktrees
 - Keep Jordan updated at natural milestones, don't over-communicate
 
-## Architecture
-
-```
-Client (Next.js :3000)  ──REST──►  Server (NestJS :3001 + Prisma + SQLite)
-                                        ▲
-Hocuspocus (:3002)      ──HTTP──►       │  (load/save Yjs doc state)
-```
-
-Only the server touches the DB. Hocuspocus calls server API for persistence. Mirrors Gamma's architecture.
-
-## Tech Stack
-
-- Client: Next.js (pages router), Chakra UI v2, TipTap 3, Apollo Client (GraphQL)
-- Server: NestJS, Prisma + SQLite, GraphQL (schema-first with Apollo), REST only for ydoc endpoints
-- Hocuspocus: @hocuspocus/server, custom persistence extension
-- Monorepo: npm workspaces (`packages/client`, `packages/server`, `packages/hocuspocus`, `packages/shared`)
-- Dev: `npm run dev` starts all 3 processes via concurrently
-
-## Key Docs
+### Key Docs
 
 | File | Purpose |
 |------|---------|
@@ -56,20 +40,54 @@ Only the server touches the DB. Hocuspocus calls server API for persistence. Mir
 | `docs/evaluation.md` | Candidate scoring rubric + question design |
 | `docs/agent-system.md` | Agent roles + workflow |
 
+### Interview Branches
+
+To create an interview branch from main:
+1. Branch: `git checkout -b interviews/<name>`
+2. Delete internal docs: `rm -rf docs/`
+3. Replace CLAUDE.md with candidate version: `cp interview/CLAUDE.candidate.md CLAUDE.md`
+4. Commit
+
+The candidate gets `interview/brief.md` (the task) and `/start-interview` (skill that explains it).
+
+## Interview Mode (interview branches)
+
+On interview branches, CLAUDE.md is replaced with `interview/CLAUDE.candidate.md`. The candidate runs `/start-interview` to get their task explained.
+
+## Architecture
+
+```
+Client (Next.js :4000)  ──GraphQL──>  Server (NestJS :4001)
+                                          |
+Hocuspocus (:4002)      ──REST────>       |  (load/save ydoc state)
+                                          v
+                                      PostgreSQL (:5434)
+```
+
+Only the server touches the database. Hocuspocus calls the server's REST API for ydoc persistence. The client uses GraphQL (Apollo) for structured data and connects to Hocuspocus over WebSocket for real-time editing.
+
+## Tech Stack
+
+- Client: Next.js (pages router), Chakra UI v2, TipTap 3, Apollo Client (GraphQL)
+- Server: NestJS, Prisma + PostgreSQL, GraphQL (schema-first with Apollo), REST only for ydoc endpoints
+- Hocuspocus: @hocuspocus/server, custom persistence extension
+- Monorepo: yarn workspaces (`packages/client`, `packages/server`, `packages/hocuspocus`, `packages/shared`, `packages/ui`)
+- Dev: `yarn dev` starts all 3 processes via concurrently
+- Env: `cp .envrc.example .envrc && direnv allow` (or `source .envrc`)
+
 ## Core Principle
 
-**The goal is NOT simplicity. The goal is a realistic representation of Gamma's architecture that produces good interview signal.** Every decision about what to include/exclude should be evaluated on two axes:
+**The goal is NOT simplicity. The goal is a realistic representation of Gamma's architecture that produces good interview signal.** Every decision should be evaluated on:
 
-1. Does it make the codebase feel like a real production app the candidate would work in?
+1. Does it make the codebase feel like a real production app?
 2. Does it create opportunities for meaningful interview signal?
-
-"Simpler" is not better. The baseline should have real complexity — multiple packages, real data flow patterns (GraphQL, Hocuspocus/Yjs, NestJS modules), real architectural decisions baked in. If something exists in Gamma and tests whether a candidate can navigate real infrastructure, include it.
 
 ## Conventions
 
 - Follow NestJS module/service/resolver pattern (DocsModule is the reference)
-- Prisma for all DB access, only in the server package
-- GraphQL schema-first with .graphql files (matches Gamma)
-- Apollo Client on the frontend (matches Gamma)
+- Prisma for all DB access, schema and migrations in `packages/server/src/db/`
+- Each NestJS module imports `PrismaModule` explicitly (not global)
+- GraphQL schema-first with .graphql files
+- Apollo Client on the frontend
 - Functional React components, hooks, no class components
 - Chakra UI for all styling
