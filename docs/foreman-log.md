@@ -272,18 +272,19 @@ This is a great interview question because it touches node views, CSS, ProseMirr
 
 Jordan surfaced a natural interview question while exploring the data model: the `Doc` model has both `content` (TipTap JSON) and `ydoc` (Yjs binary), but they only agree at seed time. `ydoc` is updated every 15s via Hocuspocus; `content` never updates during live editing. `CardsService` reads from stale `content`.
 
-Drafted as Layer 2 (~25 min, under-specified): "users want to search cards by content." Forces candidate to pick a data source and reveals whether they understood the architecture. Written up at `docs/questions/card-search.md` with decision matrix, expected min/better/great answers, and interviewer probe questions.
+Drafted as Layer 2 (~25 min, under-specified): "users want to search cards by content." Forces candidate to pick a data source and reveals whether they understood the architecture.
 
-**Why this is a good Layer 2:**
-- Two competent engineers pick different data sources and both are defensible
-- Crosses DB, server resolver, possibly Hocuspocus, and client UI
-- AI builds the search endpoint trivially — the data source choice is the human decision
-- Silent staleness vs explicit acknowledgment is a binary signal for depth
+### 2026-04-21: Reframed as "Omnisearch" (FE polish emphasis)
 
-**Next:**
-- Consider seeding one doc where `content` and `ydoc` deliberately disagree, so staleness is observable without requiring an edit
-- Could slot as Stack C layer 1 (Knowledge Base) or stand alone
-- No baseline changes required — the question runs against the current app as-is
+Jordan pushed the question toward a Cmd-K / Raycast / Linear-style global search overlay. Renamed `card-search.md` → `omnisearch.md`. Candidate brief updated accordingly.
+
+**Why the reframe is better:**
+- The polish/taste signal dominates — dozens of small UX decisions (keyboard nav, focus mgmt, mouse-vs-keyboard conflict, grouped results, empty states, matched-substring highlighting)
+- The content/ydoc gap is still there as a secondary decision — strong candidates surface it; weaker ones silently pick one
+- Codebase has all the primitives (`Modal`, `ListBox`, Framer Motion, `ShortcutText`) but none of the glue (global keybind, debounce, fuzzy match, search query)
+- AI can build a basic palette trivially; the polish details require *noticing*, not prompting — good AI-collaboration signal
+
+**Pairs with card-reorder** as two FE questions with different muscles: omnisearch = polish/taste, card-reorder = interaction mechanics.
 
 ### 2026-04-21: Second Question Drafted — Card Reorder (frontend-centric)
 

@@ -2,9 +2,9 @@
 
 ## The Ask
 
-Users want to find specific content across their documents. Right now the dashboard only surfaces doc titles — we want users to search **card content** too.
+Users are losing track of content across their Gammas. We want a global search — a Cmd-K style overlay where a user can type and jump to any doc or any card across all their documents.
 
-Build this however you think makes sense. Scope it to fit the time you have.
+Build it. You decide the UX and where it lives.
 
 ## What You Have
 
