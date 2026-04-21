@@ -268,7 +268,25 @@ This is a great interview question because it touches node views, CSS, ProseMirr
 - **DB: Postgres via docker-compose (was SQLite), Redis available**
 - **Dev bootstrap: `yarn setup` does everything**
 
+### 2026-04-20: First Question Drafted — Card Search (content/ydoc gap)
+
+Jordan surfaced a natural interview question while exploring the data model: the `Doc` model has both `content` (TipTap JSON) and `ydoc` (Yjs binary), but they only agree at seed time. `ydoc` is updated every 15s via Hocuspocus; `content` never updates during live editing. `CardsService` reads from stale `content`.
+
+Drafted as Layer 2 (~25 min, under-specified): "users want to search cards by content." Forces candidate to pick a data source and reveals whether they understood the architecture. Written up at `docs/questions/card-search.md` with decision matrix, expected min/better/great answers, and interviewer probe questions.
+
+**Why this is a good Layer 2:**
+- Two competent engineers pick different data sources and both are defensible
+- Crosses DB, server resolver, possibly Hocuspocus, and client UI
+- AI builds the search endpoint trivially — the data source choice is the human decision
+- Silent staleness vs explicit acknowledgment is a binary signal for depth
+
+**Next:**
+- Consider seeding one doc where `content` and `ydoc` deliberately disagree, so staleness is observable without requiring an edit
+- Could slot as Stack C layer 1 (Knowledge Base) or stand alone
+- No baseline changes required — the question runs against the current app as-is
+
 ### Open Questions Awaiting Jordan's Input
 - Which interview stack to build first (A, B, or C)?
 - Should sidebar tabs be pre-labeled per stack or generic?
 - Strict time per layer or free allocation?
+- Should card-search be standalone or folded into Stack C?
