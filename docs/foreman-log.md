@@ -285,8 +285,31 @@ Drafted as Layer 2 (~25 min, under-specified): "users want to search cards by co
 - Could slot as Stack C layer 1 (Knowledge Base) or stand alone
 - No baseline changes required — the question runs against the current app as-is
 
+### 2026-04-21: Second Question Drafted — Card Reorder (frontend-centric)
+
+Paired question to card-search, covers the frontend/UX judgment dimension. "Users want to reorder cards; you decide the interaction model." Written up at `docs/questions/card-reorder.md`.
+
+**Key surface area already in the repo:**
+- Card node already has `draggable: true` (ProseMirror native drag)
+- No dnd library installed (framer-motion is — for animations, not drag)
+- OutlinePanel is heading-based today, not card-based — candidate may repurpose
+- `Card.position` in GraphQL schema is derived read-only — shouldn't be persisted
+
+**Decision axes:**
+- Interaction model: drag handle vs. arrow buttons vs. outline list drag vs. keyboard
+- Implementation path: TipTap native draggable vs. external library vs. imperative commands
+- Polish spectrum: none → drop indicator → animated re-layout
+
+**Why this is a good Layer 2:**
+- UX judgment is the primary signal, architecture secondary
+- ProseMirror transaction mechanics catch shallow AI output — easy to ship "working" code that breaks undo or collab
+- Concurrent editing via Yjs is a free probe question ("open two tabs...")
+
+**Pairing:** card-search + card-reorder covers ~50 min and gets backend + frontend signal. Documented pairing matrix in question doc.
+
 ### Open Questions Awaiting Jordan's Input
 - Which interview stack to build first (A, B, or C)?
 - Should sidebar tabs be pre-labeled per stack or generic?
 - Strict time per layer or free allocation?
 - Should card-search be standalone or folded into Stack C?
+- Do we calibrate card-reorder with an interviewee agent dry-run before locking it in?
